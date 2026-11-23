@@ -7,6 +7,8 @@ SQAC includes a 3D interactive visualization of cartridge entries.
 ```bash
 sqac serve --dir ./memory --port 8420
 # Open http://localhost:8420/graph
+# or the dedicated launcher:
+sqac viz --dir ./memory --port 8420
 ```
 
 ## Features
@@ -17,6 +19,7 @@ sqac serve --dir ./memory --port 8420
   - Green: doc
   - Purple: turn
   - Gray: generic
+  - Teal: task (v1.4.0, #39c5cf)
   - Khaki: cartridge (center node)
 - **Edges**: Similarity-based connections (adjustable threshold slider)
 - **Cartridge center**: The cartridge itself is the central node at origin

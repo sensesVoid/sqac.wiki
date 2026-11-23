@@ -8,6 +8,10 @@ SQAC's vault cartridge stores secrets and PII as encrypted entries. Values are n
 # Create a vault (keychain mode, default)
 sqac vault init
 
+# Named vaults (multi-vault registry)
+sqac vault list-vaults
+sqac vault use NAME
+
 # Store a secret (reads from stdin on non-TTY)
 echo "sk-..." | sqac vault put openai --type secret --label "OpenAI key" --allowed-host api.openai.com
 

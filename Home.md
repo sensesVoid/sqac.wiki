@@ -18,7 +18,10 @@ SQAC turns knowledge into a portable file that any LLM can read at runtime. Thin
 - **No retraining**: knowledge is injected at runtime, not baked into weights
 - **Millisecond swap**: hot-swap cartridges without restarting
 - **Hyperdimensional addresses**: XOR + popcount similarity, no float math in the hot path
-- **Cross-CLI continuity**: shared memory across opencode, Claude Code, Codex, Cursor
+- **Canonical `mem_id`**: every entry carries a stable ULID — O(1) `mem_get` / `sqac get` / `GET /entries/{mem_id}` (v1.4.0)
+- **Attention block**: compact `[SQAC attention | turn N]` Current/Pending task state re-injected every N turns (v1.4.0)
+- **Per-project tasks**: `task_add` / `task_done` / `task_list`, excluded from ordinary search; done tasks graduate to facts (v1.4.0)
+- **Cross-CLI continuity**: shared memory across opencode, Claude Code, Codex, Cursor — `mem_bootstrap` / `mem_checkpoint` hand off the project goal, host, and checkpoint trail
 - **Encrypted vault**: store secrets/PII as AES-256-GCM ciphertext
 - **Agent personas**: persona + working state in portable cartridges
 - **Code graph**: tree-sitter based code intelligence (callers, callees, blast radius)
@@ -38,7 +41,7 @@ SQAC turns knowledge into a portable file that any LLM can read at runtime. Thin
 
 ## Status
 
-Current: **0.4.0-dev** — vault + agent cartridges implemented. 0.2.0 and 0.3.0 released on PyPI.
+Current: **1.4.0** — 586 tests passing. (1.4.1 spec-compliance + cleanup in flight, PR #38.)
 
 - PyPI: https://pypi.org/project/sqac/
 - GitHub: https://github.com/sensesVoid/sqac

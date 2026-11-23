@@ -62,6 +62,18 @@ The `bootstrap()` method generates a context packet (default 4000 chars) in this
 | `agent_done(key_or_query)` | Mark goal/decision done |
 | `agent_search(query, name)` | Search agent memory |
 
+## Schema v2 (binding)
+
+Agent cartridges can bind to a model profile and tool allowlist via
+`sqac agent bind`:
+
+- `model_profile_id` — which model profile the agent runs under
+- `secret_ref` / `secret_refs` — fail-closed allowlist of secret references
+- `allowed_tools` — tool allowlist for the agent
+- per-cartridge `sync_policy` — cloud-sync behavior
+
+Schema-1 cartridges upgrade automatically on save.
+
 ## Cross-CLI Continuity
 
 `mem_bootstrap` automatically prepends the active agent's packet. Set `SQAC_AGENT=0` to disable.

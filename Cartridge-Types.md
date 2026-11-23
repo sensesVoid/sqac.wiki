@@ -1,15 +1,25 @@
 # Cartridge Types
 
-SQAC supports three cartridge types, distinguished by the `cartridge_type` field in the header.
+SQAC cartridge types are distinguished by the `cartridge_type` field in the header.
 
 ## Memory (default)
 
 The standard cartridge type. Stores facts, skills, and documentation as plaintext.
 
-- **Header version**: v4
-- **Entries**: plaintext payload with packed key bits
+- **Header version**: v4 (WRITE_VERSION)
+- **Entries**: plaintext payload with packed key bits; every entry carries a `mem_id` (v1.4.0, no format bump)
 - **Search**: included in default search and rack
 - **Use cases**: facts, skills, reference docs, conversation turns
+
+## Tasks (v1.4.0)
+
+Per-project current/pending task state.
+
+- **Header version**: v4 (a normal memory cartridge)
+- **Entries**: `kind=task` entries (new first-class kind) with status/project/updated meta
+- **Search**: **excluded** from ordinary search (tasks are working memory, not knowledge); `task_list` and the attention block are their surface
+- **Graduation**: `task_done` moves the entry to the facts cartridge as `kind=fact`, preserving its mem_id; cross-project ids are rejected
+- **Use cases**: agent todo state, per-project work queues
 
 ## Agent
 
@@ -54,3 +64,11 @@ vault:NAME          # canonical
 ${vault:NAME}       # braced
 vault://NAME        # URL-style
 ```
+
+## Secret Domain
+
+Encrypted (SQSE) registry of secret *references* — never values.
+
+- **Entries**: `vault:NAME`, `vault:VAULT/NAME`, `secret:DOMAIN/NAME`, `provider:1password:*`, `provider:bitwarden:*`, `op://`, `bw://`
+- **Search**: excluded from default search (type-based isolation)
+- **Resolution**: backend-only via `SecretResolver`; MCP/CLI tools return metadata only
